@@ -1,0 +1,5 @@
+# binarios gerados (o EXE vai nas Releases)
+*.exe
+*.pdb
+# macros gravadas
+*.zdm

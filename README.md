@@ -1,49 +1,49 @@
 # Zeta Task
 
-Gravador de macros para Windows: grava o mouse e o teclado e reproduz tudo do mesmo jeito.
-Leve (um único `.exe` de ~110 KB), sem instalação e sem dependências além do .NET Framework 4 que já vem no Windows.
+🇺🇸 English · 🇧🇷 [Português](README.pt-BR.md)
 
-*Macro recorder for Windows — records mouse and keyboard and plays them back. English and Spanish are built in (Settings → Language).*
+A macro recorder for Windows: it records your mouse and keyboard and plays them back exactly the same way.
+Lightweight (a single ~110 KB `.exe`), no installation and no dependencies beyond the .NET Framework 4 that ships with Windows.
 
-## Recursos
+## Features
 
-- **F8** grava / para · **F9** reproduz / para (funciona com a janela minimizada)
-- **Velocidade** de 0,25x a 100x e **repetições** (1x até ∞) — barra deslizante com botões − / +, clique, arrastar ou rodinha do mouse
-- **Código de compartilhamento**: cada gravação vira um texto `ZT1-…`; quem colar o código recebe a mesma gravação (botão *Colar código*, Ctrl+V ou arrastar o texto para a janela)
-- **Biblioteca**: as gravações são salvas automaticamente em `Documentos\Zeta Task` (arquivos `.zdm`)
-- **Gerar EXE**: cria um executável que reproduz a macro sozinho ao abrir
-- **Modo compacto**: uma barra pequena só com gravar, reproduzir, velocidade e repetições
-- Contagem regressiva antes de gravar, encurtar pausas longas, minimizar durante a reprodução, sempre no topo
-- Idiomas: Português, English, Español
-- Suporte a vários monitores e telas com escala (DPI)
+- **F8** record / stop · **F9** play / stop (works even when the window is minimized)
+- **Speed** from 0.25x to 100x (default 1x) and **repeat** count (1x up to ∞): slider with − / + buttons, click, drag or mouse wheel
+- **Share codes**: every recording can become a `ZT1-…` text; whoever pastes the code gets the same recording (*Paste code* button, Ctrl+V, or drag the text onto the window)
+- **Library**: recordings are saved automatically to `Documents\Zeta Task` (`.zdm` files)
+- **Make EXE**: creates a standalone executable that plays the macro by itself when opened
+- **Compact mode**: a small bar with just record, play, speed and repeat
+- Countdown before recording, shorten long pauses, minimize while playing, always on top
+- Languages: English, Português, Español
+- Multi-monitor and high-DPI support
 
-## Como usar
+## How to use
 
-1. Baixe o `ZetaTask.exe` na página de [Releases](../../releases) e abra.
-2. Aperte **F8** (ou *Gravar*), faça o que quiser repetir e aperte **F8** de novo.
-3. Escolha a velocidade e as repetições e aperte **F9** (ou *Reproduzir*). **F9** para a qualquer momento.
+1. Download `ZetaTask.exe` from the [Releases](../../releases) page and run it.
+2. Press **F8** (or *Record*), do whatever you want to repeat, then press **F8** again.
+3. Pick the speed and repeat count and press **F9** (or *Play*). **F9** stops at any time.
 
-> As posições do mouse são da tela de quem gravou. Para compartilhar uma gravação, use a mesma resolução e o mesmo layout de janelas.
-> Gravações com muito movimento de mouse geram códigos longos; para elas, desligue *Gravar movimento do mouse* ou envie o arquivo `.zdm`.
+> Mouse positions are absolute screen coordinates. To share a recording, use the same resolution and window layout.
+> Recordings with a lot of mouse movement produce long codes; for those, turn off *Record mouse movement* or send the `.zdm` file instead.
 
-## Compilar
+## Building
 
-Não precisa de Visual Studio — o compilador C# vem com o Windows:
+No Visual Studio needed — the C# compiler comes with Windows:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\src\build.ps1
 ```
 
-O `ZetaTask.exe` é gerado na raiz do projeto. Use `-Output <caminho>` para gerar em outro lugar.
+`ZetaTask.exe` is written to the project root. Use `-Output <path>` to write it somewhere else.
 
-## Estrutura
+## Project layout
 
-| Arquivo | Conteúdo |
+| File | Contents |
 |---|---|
-| `src/Core.cs` | Gravação (hooks de mouse/teclado), reprodução (`SendInput`) e formato `.zdm` |
-| `src/ShareCode.cs` | Código de compartilhamento `ZT1-` (varints + Deflate + Base64 URL) |
-| `src/MainForm.cs` | Janela principal, biblioteca, ajustes e geração de EXE |
-| `src/Widgets.cs` | Botões, barras deslizantes, seletor de idioma e janela de colar código |
-| `src/Controls.cs` | Tema, ícones e interruptores |
-| `src/Gfx.cs` | Paleta, logotipo e sons |
-| `src/Lang.cs` | Textos em PT / EN / ES |
+| `src/Core.cs` | Recording (low-level mouse/keyboard hooks), playback (`SendInput`) and the `.zdm` format |
+| `src/ShareCode.cs` | `ZT1-` share codes (varints + Deflate + URL-safe Base64) |
+| `src/MainForm.cs` | Main window, library, settings and EXE generation |
+| `src/Widgets.cs` | Buttons, sliders, language picker and the paste-code dialog |
+| `src/Controls.cs` | Theme, icons and toggle switches |
+| `src/Gfx.cs` | Palette, logo and sounds |
+| `src/Lang.cs` | UI strings in EN / PT / ES |

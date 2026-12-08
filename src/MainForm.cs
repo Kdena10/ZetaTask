@@ -1,4 +1,4 @@
-// Zeta Task - janela principal (abas, tema do ZetaX, codigo de compartilhamento, idiomas)
+// Zeta Task - main window (tabs, ZetaX theme, share codes, languages)
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -92,7 +92,7 @@ namespace ZetaTask
             fStat = Px(Gfx.NumMed, 15);
             fNum = Px(Gfx.NumMed, 13);
 
-            // ----- barra de titulo / laterais
+            // ----- title bar / sidebar
             bCompact = Flat("mini");
             bExpand = Flat("expand");
             bMin = Flat("min");
@@ -107,7 +107,7 @@ namespace ZetaTask
             tabLib.Click += delegate { SetTab(1); };
             tabSet.Click += delegate { SetTab(2); };
 
-            // ----- inicio
+            // ----- home
             bRec = Btn("rec", Theme.Rec, false);
             bPlay = Btn("play", Theme.Text, false);
             bRec.HintFont = bPlay.HintFont = fHint;
@@ -129,7 +129,7 @@ namespace ZetaTask
             sSpeed.Changed += delegate { macro.Speed = Speeds[sSpeed.Index]; if (!loading) SaveSettings(); };
             sRepeat.Changed += delegate { macro.Repeat = Repeats[sRepeat.Index]; if (!loading) SaveSettings(); };
 
-            // ----- biblioteca
+            // ----- library
             lib = new ListBox();
             lib.BorderStyle = BorderStyle.None;
             lib.BackColor = Theme.Bg;
@@ -160,7 +160,7 @@ namespace ZetaTask
                 try { Directory.CreateDirectory(LibraryDir); System.Diagnostics.Process.Start("explorer.exe", "\"" + LibraryDir + "\""); } catch { }
             };
 
-            // ----- ajustes
+            // ----- settings
             tMoves = Toggle(); tKeys = Toggle(); tCountdown = Toggle(); tSkip = Toggle();
             tMinimize = Toggle(); tAutoSave = Toggle(); tTop = Toggle(); tStartMini = Toggle();
             tMoves.Checked = tKeys.Checked = tAutoSave.Checked = tTop.Checked = true;
@@ -174,7 +174,7 @@ namespace ZetaTask
             langPick.Changed += delegate { L.Current = langPick.Index; ApplyTexts(); SaveSettings(); };
             Controls.Add(langPick);
 
-            // ----- logica
+            // ----- logic
             recorder.IsOwnWindow = delegate (int x, int y) { return Bounds.Contains(x, y); };
             recorder.IgnoredKeys.Add((int)VK_F8);
             recorder.IgnoredKeys.Add((int)VK_F9);
@@ -215,7 +215,7 @@ namespace ZetaTask
 
         [DllImport("user32.dll")] static extern bool IsWindowEnabled(IntPtr hWnd);
 
-        // ------------------------------------------------------------ criacao de controles
+        // ------------------------------------------------------------ control creation
         Font Px(FontFamily family, float px) { return new Font(family, px * S, FontStyle.Regular, GraphicsUnit.Pixel); }
 
         IconButton Flat(string glyph)
@@ -262,7 +262,7 @@ namespace ZetaTask
             return t;
         }
 
-        // textos que dependem do idioma
+        // language-dependent texts
         void BuildSliderItems()
         {
             CultureInfo c = L.Culture;
@@ -420,7 +420,7 @@ namespace ZetaTask
             }
         }
 
-        // ------------------------------------------------------------ ciclo de vida
+        // ------------------------------------------------------------ lifecycle
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
@@ -456,7 +456,7 @@ namespace ZetaTask
         {
             if (m.Msg == Native.WM_HOTKEY)
             {
-                if (!IsWindowEnabled(Handle)) return;   // janela modal aberta (salvar, colar codigo...)
+                if (!IsWindowEnabled(Handle)) return;   // a modal window is open (save, paste code...)
                 int id = m.WParam.ToInt32();
                 if (id == HK_REC) ToggleRecord();
                 else if (id == HK_PLAY) TogglePlay();
@@ -475,7 +475,7 @@ namespace ZetaTask
             }
         }
 
-        // Ctrl+V com um codigo na area de transferencia: importa direto
+        // Ctrl+V with a code on the clipboard: import it directly
         protected override void OnKeyDown(KeyEventArgs e)
         {
             if (e.Control && e.KeyCode == Keys.V && !Busy)
@@ -491,7 +491,7 @@ namespace ZetaTask
             try { return Clipboard.ContainsText() ? Clipboard.GetText() : ""; } catch { return ""; }
         }
 
-        // ------------------------------------------------------------ gravar / reproduzir
+        // ------------------------------------------------------------ record / play
         void ToggleRecord()
         {
             if (playing) return;
@@ -611,7 +611,7 @@ namespace ZetaTask
             Flash(completed ? T("fl.playdone") : T("fl.playstop"), completed ? Theme.Play : Theme.Muted, 2.5);
         }
 
-        // ------------------------------------------------------------ codigo de compartilhamento
+        // ------------------------------------------------------------ share codes
         void CopyCode()
         {
             if (Busy || macro.Events.Count == 0) return;
@@ -659,7 +659,7 @@ namespace ZetaTask
             return true;
         }
 
-        // ------------------------------------------------------------ arquivos
+        // ------------------------------------------------------------ files
         void OpenDialog()
         {
             if (Busy) return;
@@ -780,7 +780,7 @@ namespace ZetaTask
             return best;
         }
 
-        // ------------------------------------------------------------ biblioteca
+        // ------------------------------------------------------------ library
         void RefreshLibrary()
         {
             string sel = lib.SelectedItem is LibItem ? ((LibItem)lib.SelectedItem).Path : filePath;
@@ -867,7 +867,7 @@ namespace ZetaTask
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
         }
 
-        // ------------------------------------------------------------ configuracoes
+        // ------------------------------------------------------------ settings
         void LoadSettings()
         {
             Rectangle wa = Screen.PrimaryScreen.WorkingArea;
@@ -923,7 +923,7 @@ namespace ZetaTask
             catch { }
         }
 
-        // ------------------------------------------------------------ estado da interface
+        // ------------------------------------------------------------ UI state
         void UpdateUi()
         {
             bool idle = !Busy;
@@ -1019,13 +1019,13 @@ namespace ZetaTask
             else { text = T("st.empty"); color = Theme.Dim; }
         }
 
-        // ------------------------------------------------------------ desenho
+        // ------------------------------------------------------------ drawing
         void DrawText(Graphics g, string s, Font f, Rectangle r, Color c, TextFormatFlags flags)
         {
             TextRenderer.DrawText(g, s, f, r, c, flags | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
         }
 
-        // titulos em fonte fina: suavizacao em tons de cinza (sem franjas do ClearType)
+        // thin-font headings: grayscale antialiasing (no ClearType color fringes)
         void Heading(Graphics g, string s, Rectangle r, bool center)
         {
             System.Drawing.Text.TextRenderingHint old = g.TextRenderingHint;
@@ -1040,7 +1040,7 @@ namespace ZetaTask
             g.TextRenderingHint = old;
         }
 
-        // "Zeta" branco + "Task" vermelho (como o "ZetaX")
+        // "Zeta" in white + "Task" in red (like "ZetaX")
         void DrawName(Graphics g, Font f, int x, int y, int h)
         {
             TextFormatFlags fl = TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding;
@@ -1071,13 +1071,13 @@ namespace ZetaTask
                 return;
             }
 
-            // barra lateral
+            // sidebar
             using (SolidBrush b = new SolidBrush(Theme.Side)) g.FillRectangle(b, 0, 0, P(68), H);
             float logoH = P(13);
             float logoW = Gfx.LogoWidth(logoH);
             Gfx.Logo(g, (P(68) - logoW) / 2f, P(24) - logoH / 2f, logoH, Gfx.White);
 
-            // titulo
+            // title
             DrawName(g, fTitle, P(80), P(8), P(20));
             DrawText(g, T("app.subtitle"), fSmall, R(80, 27, 380, 15), Theme.Dim, TextFormatFlags.Left | TextFormatFlags.VerticalCenter);
 
@@ -1252,7 +1252,7 @@ namespace ZetaTask
             Application.Run(new MainForm(args));
         }
 
-        // ICO com varios tamanhos (PNG dentro): quadrado preto arredondado + logo ZT
+        // Multi-size ICO (PNG inside): rounded black square + ZT logo
         static void MakeIcon(string path)
         {
             int[] sizes = { 16, 24, 32, 48, 64, 128, 256 };

@@ -1,5 +1,5 @@
-// Zeta Task - gravador e reprodutor de macros (mouse + teclado)
-// Compilar: build.ps1  (usa o csc do .NET Framework 4)
+// Zeta Task - macro recorder and player (mouse + keyboard)
+// Build: build.ps1  (uses the .NET Framework 4 csc)
 
 using System;
 using System.Collections.Generic;
@@ -85,18 +85,18 @@ namespace ZetaTask
 
     struct MacroEvent
     {
-        public long T;        // microssegundos desde o inicio
+        public long T;        // microseconds since the start
         public EvType Type;
-        public int X, Y;      // mouse: posicao na tela | tecla: X = scan code
-        public int Data;      // botao (1 esq, 2 dir, 3 meio, 4 X1, 5 X2) | delta da roda | virtual key
-        public int Flags;     // tecla estendida = 1
+        public int X, Y;      // mouse: screen position | key: X = scan code
+        public int Data;      // button (1 left, 2 right, 3 middle, 4 X1, 5 X2) | wheel delta | virtual key
+        public int Flags;     // extended key = 1
     }
 
     class Macro
     {
         public List<MacroEvent> Events = new List<MacroEvent>();
         public double Speed = 1;
-        public int Repeat = 1; // 0 = infinito
+        public int Repeat = 1; // 0 = infinite
 
         public double DurationSec { get { return Events.Count == 0 ? 0 : Events[Events.Count - 1].T / 1e6; } }
 
@@ -123,7 +123,7 @@ namespace ZetaTask
             CultureInfo ci = CultureInfo.InvariantCulture;
             string[] lines = text.Replace("\r", "").Split('\n');
             if (lines.Length == 0 || !lines[0].StartsWith("ZETA"))
-                throw new FormatException("Este arquivo não é uma macro do Zeta Task.");
+                throw new FormatException(L.T("err.notmacro"));
             Macro m = new Macro();
             for (int i = 1; i < lines.Length; i++)
             {
@@ -148,7 +148,7 @@ namespace ZetaTask
             return m;
         }
 
-        // Le so o cabecalho (rapido, para a lista da Biblioteca)
+        // Reads only the header (fast, for the Library list)
         public static bool ReadInfo(string path, out int events, out double seconds)
         {
             events = -1; seconds = 0;
@@ -172,16 +172,16 @@ namespace ZetaTask
         }
     }
 
-    // ------------------------------------------------------------------ Gravacao
+    // ------------------------------------------------------------------ Recording
     class Recorder
     {
-        Native.HookProc mouseProc, keyProc; // mantidos como campo para o GC nao coletar
+        Native.HookProc mouseProc, keyProc; // kept in fields so the GC doesn't collect them
         IntPtr hMouse = IntPtr.Zero, hKey = IntPtr.Zero;
         Stopwatch sw = new Stopwatch();
         bool[] downRecorded = new bool[6];
 
         public List<MacroEvent> Events = new List<MacroEvent>();
-        public Func<int, int, bool> IsOwnWindow; // ignora cliques na propria janela
+        public Func<int, int, bool> IsOwnWindow; // ignores clicks on our own window
         public HashSet<int> IgnoredKeys = new HashSet<int>();
         public bool RecordMoves = true, RecordKeys = true;
 
@@ -219,7 +219,7 @@ namespace ZetaTask
             if (nCode >= 0)
             {
                 Native.MSLLHOOKSTRUCT s = (Native.MSLLHOOKSTRUCT)Marshal.PtrToStructure(lParam, typeof(Native.MSLLHOOKSTRUCT));
-                if ((s.flags & 1) == 0) // ignora eventos injetados
+                if ((s.flags & 1) == 0) // skip injected events
                     HandleMouse(wParam.ToInt32(), s);
             }
             return Native.CallNextHookEx(hMouse, nCode, wParam, lParam);
@@ -262,12 +262,12 @@ namespace ZetaTask
                 e.Data = btn;
                 if (e.Type == EvType.Down)
                 {
-                    if (inside) return;           // clique nos botoes do Zeta Task
+                    if (inside) return;           // click on Zeta Task's own buttons
                     downRecorded[btn] = true;
                 }
                 else
                 {
-                    if (!downRecorded[btn]) return; // soltura sem clique gravado
+                    if (!downRecorded[btn]) return; // release without a recorded press
                     downRecorded[btn] = false;
                 }
             }
@@ -298,13 +298,13 @@ namespace ZetaTask
         }
     }
 
-    // ------------------------------------------------------------------ Reproducao
+    // ------------------------------------------------------------------ Playback
     class Player
     {
         volatile bool cancel;
-        public volatile int Position;     // indice do evento atual (barra de progresso)
-        public Action<int> LoopStarted;   // chamado na thread de reproducao
-        public Action<bool> Finished;     // true = terminou normalmente
+        public volatile int Position;     // index of the current event (progress bar)
+        public Action<int> LoopStarted;   // called on the playback thread
+        public Action<bool> Finished;     // true = finished normally
 
         readonly HashSet<int> heldButtons = new HashSet<int>();
         readonly Dictionary<int, MacroEvent> heldKeys = new Dictionary<int, MacroEvent>();

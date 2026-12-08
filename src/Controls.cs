@@ -1,4 +1,4 @@
-// Zeta Task - tema (paleta do ZetaX: preto puro, monocromatico) e controles desenhados
+// Zeta Task - theme (ZetaX palette: pure black, monochrome) and owner-drawn controls
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -17,8 +17,8 @@ namespace ZetaTask
         public static readonly Color Text = Gfx.Bright;                       // 232,232,236
         public static readonly Color Muted = Gfx.Dim;                         // 138,138,146
         public static readonly Color Dim = Gfx.Faint;                         // 78,78,86
-        public static readonly Color Accent = Gfx.Accent;                     // roxo do ponto de status
-        public static readonly Color Rec = Gfx.Hot;                           // vermelho do ZetaX
+        public static readonly Color Accent = Gfx.Accent;                     // purple status dot
+        public static readonly Color Rec = Gfx.Hot;                           // ZetaX red
         public static readonly Color Play = Gfx.Accent;
 
         public static GraphicsPath Round(RectangleF r, float rad)
@@ -51,7 +51,7 @@ namespace ZetaTask
             }
         }
 
-        // som de "hover" com limite de frequencia (igual ao ZetaX)
+        // rate-limited "hover" sound (same as ZetaX)
         static DateTime lastHover;
         public static void HoverSound()
         {
@@ -148,7 +148,7 @@ namespace ZetaTask
                         g.DrawLines(pen, new PointF[] { new PointF(cx + s * 0.16f, cy - s * 0.22f), new PointF(cx + s * 0.36f, cy), new PointF(cx + s * 0.16f, cy + s * 0.22f) });
                         g.DrawLine(pen, cx + s * 0.07f, cy - s * 0.30f, cx - s * 0.07f, cy + s * 0.30f);
                         break;
-                    case "paste":  // prancheta
+                    case "paste":  // clipboard
                         using (GraphicsPath p = Round(new RectangleF(l + s * 0.04f, t + s * 0.02f, (rr - l) - s * 0.08f, b - t - s * 0.02f), s * 0.07f))
                             g.DrawPath(pen, p);
                         using (GraphicsPath p = Round(new RectangleF(cx - s * 0.13f, t - s * 0.06f, s * 0.26f, s * 0.14f), s * 0.04f))

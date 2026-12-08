@@ -1,4 +1,4 @@
-// Zeta Task - visual no mesmo estilo do ZetaX (preto puro, monocromatico, cor so em detalhes)
+// Zeta Task - visuals in the ZetaX style (pure black, monochrome, color only in details)
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -12,14 +12,14 @@ namespace ZetaTask
 {
     static class Gfx
     {
-        public static readonly Color Accent = Color.FromArgb(150, 100, 255);   // ponto de status "tocando"
-        public static readonly Color Bright = Color.FromArgb(232, 232, 236);   // valores e controles ativos
-        public static readonly Color White = Color.FromArgb(242, 242, 245);    // nome no topo
-        public static readonly Color Dim = Color.FromArgb(138, 138, 146);      // rotulos
-        public static readonly Color Faint = Color.FromArgb(78, 78, 86);       // detalhes apagados
-        public static readonly Color Rule = Color.FromArgb(36, 36, 42);        // trilhos e bordas
-        public static readonly Color Hot = Color.FromArgb(255, 16, 53);        // gravando
-        public static readonly Color Red = Color.FromArgb(255, 16, 53);        // vermelho do logo
+        public static readonly Color Accent = Color.FromArgb(150, 100, 255);   // "playing" status dot
+        public static readonly Color Bright = Color.FromArgb(232, 232, 236);   // values and active controls
+        public static readonly Color White = Color.FromArgb(242, 242, 245);    // name at the top
+        public static readonly Color Dim = Color.FromArgb(138, 138, 146);      // labels
+        public static readonly Color Faint = Color.FromArgb(78, 78, 86);       // faded details
+        public static readonly Color Rule = Color.FromArgb(36, 36, 42);        // tracks and borders
+        public static readonly Color Hot = Color.FromArgb(255, 16, 53);        // recording
+        public static readonly Color Red = Color.FromArgb(255, 16, 53);        // logo red
         public static readonly Color Bg = Color.FromArgb(0, 0, 0);
 
         public static readonly FontFamily Family = Pick("Segoe UI");
@@ -35,7 +35,7 @@ namespace ZetaTask
             return FontFamily.GenericSansSerif;
         }
 
-        // ---------- logo ZT (vetorial, mesmo traco do ZX) ----------
+        // ---------- ZT logo (vector, same stroke as the ZX logo) ----------
         static readonly PointF[] ZPts = {
             new PointF(197, 425), new PointF(593, 425), new PointF(593, 515), new PointF(367, 782), new PointF(593, 782),
             new PointF(593, 887), new PointF(191, 887), new PointF(191, 803), new PointF(217, 770), new PointF(434, 520), new PointF(197, 520) };
@@ -60,7 +60,7 @@ namespace ZetaTask
             using (SolidBrush b = new SolidBrush(c)) g.FillPolygon(b, pts);
         }
 
-        // fontes em pixels de desenho (a escala vem do ScaleTransform)
+        // fonts in drawing pixels (scale comes from ScaleTransform)
         static readonly Dictionary<string, Font> fonts = new Dictionary<string, Font>();
 
         public static Font F(FontFamily fam, float pt, FontStyle st)
@@ -115,7 +115,7 @@ namespace ZetaTask
             }
         }
 
-        // fundo preto com borda quase invisivel (acende quando ativo)
+        // black background with a nearly invisible border (lights up when active)
         public static void Background(Graphics g, int w, int h, Color accent, float glow)
         {
             using (SolidBrush b = new SolidBrush(Bg)) g.FillRectangle(b, 0, 0, w, h);
@@ -124,7 +124,7 @@ namespace ZetaTask
         }
     }
 
-    // Sons curtos gerados em memoria (mesmos do ZetaX)
+    // Short sounds generated in memory (same as ZetaX)
     static class Sfx
     {
         [DllImport("winmm.dll")] static extern bool PlaySound(IntPtr sound, IntPtr hmod, uint flags);

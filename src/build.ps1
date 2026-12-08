@@ -1,5 +1,5 @@
-# Compila o Zeta Task (ZetaTask.exe) com o compilador C# que vem no Windows (.NET Framework 4)
-param([string]$Output)  # opcional: caminho do .exe gerado
+# Builds Zeta Task (ZetaTask.exe) with the C# compiler that ships with Windows (.NET Framework 4)
+param([string]$Output)  # optional: path of the generated .exe
 $ErrorActionPreference = 'Stop'
 $src = $PSScriptRoot
 $out = Split-Path $src -Parent
@@ -12,7 +12,7 @@ $ico = Join-Path $src 'zetatask.ico'
 function Build([string[]]$extra) {
     & $csc /nologo /target:winexe /optimize+ /platform:anycpu /codepage:65001 "/out:$exe" @extra `
         /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:Microsoft.VisualBasic.dll $files
-    if ($LASTEXITCODE -ne 0) { throw "Falha na compilacao" }
+    if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 }
 
 if (-not (Test-Path $ico)) {

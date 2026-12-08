@@ -1,4 +1,4 @@
-// Zeta Task - textos em portugues, ingles e espanhol
+// Zeta Task - UI strings in Portuguese, English and Spanish
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -127,6 +127,7 @@ namespace ZetaTask
             { "fl.codecopied", new[] { "Código copiado ({0} caracteres) — é só mandar", "Code copied ({0} characters) — just send it", "Código copiado ({0} caracteres) — solo envíalo" } },
             { "fl.codeimported", new[] { "Gravação importada do código", "Recording imported from code", "Grabación importada del código" } },
             { "fl.codebad", new[] { "Código inválido ou incompleto", "Invalid or incomplete code", "Código inválido o incompleto" } },
+            { "err.notmacro", new[] { "Este arquivo não é uma macro do Zeta Task", "This file is not a Zeta Task macro", "Este archivo no es una macro de Zeta Task" } },
 
             { "dlg.filter", new[] { "Macro do Zeta Task (*.zdm)|*.zdm|Todos os arquivos (*.*)|*.*", "Zeta Task macro (*.zdm)|*.zdm|All files (*.*)|*.*", "Macro de Zeta Task (*.zdm)|*.zdm|Todos los archivos (*.*)|*.*" } },
             { "dlg.filtersave", new[] { "Macro do Zeta Task (*.zdm)|*.zdm", "Zeta Task macro (*.zdm)|*.zdm", "Macro de Zeta Task (*.zdm)|*.zdm" } },

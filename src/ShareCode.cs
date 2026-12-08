@@ -1,5 +1,5 @@
-// Zeta Task - codigo de compartilhamento: a gravacao inteira vira um texto "ZT1-..."
-// Formato: varints compactos (tempo em ms, posicoes em delta) -> Deflate -> Base64 (seguro para URL/chat)
+// Zeta Task - share codes: a whole recording becomes a "ZT1-..." text
+// Format: compact varints (time in ms, delta positions) -> Deflate -> Base64 (URL/chat safe)
 using System;
 using System.IO;
 using System.IO.Compression;
@@ -68,7 +68,7 @@ namespace ZetaTask
             string s = code.Trim();
             if (s.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase)) s = s.Substring(Prefix.Length);
             StringBuilder clean = new StringBuilder(s.Length);
-            foreach (char c in s) if (!char.IsWhiteSpace(c)) clean.Append(c);   // aceita codigo quebrado em linhas
+            foreach (char c in s) if (!char.IsWhiteSpace(c)) clean.Append(c);   // accepts a code split across lines
             s = clean.ToString().Replace('-', '+').Replace('_', '/');
             while (s.Length % 4 != 0) s += "=";
             byte[] packed = Convert.FromBase64String(s);

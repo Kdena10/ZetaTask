@@ -1,4 +1,4 @@
-// Zeta Task - botoes, slider com -/+, seletor de idioma e janela de colar codigo
+// Zeta Task - buttons, -/+ slider, language picker and paste-code dialog
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -8,7 +8,7 @@ namespace ZetaTask
 {
     enum BtnStyle { Card, Flat, Tab }
 
-    // Botao limpo: superficie escura, borda fina, icone pequeno + texto lado a lado.
+    // Clean button: dark surface, thin border, small icon + text side by side.
     class IconButton : Control
     {
         public string Glyph = "";
@@ -16,7 +16,7 @@ namespace ZetaTask
         public bool Active, Danger;
         public BtnStyle Style = BtnStyle.Card;
         public float GlyphSize = 15;
-        public string Hint;          // texto discreto na direita (ex.: "F8")
+        public string Hint;          // subtle text on the right (e.g. "F8")
         public Font HintFont;
         public float Zoom = 1;
         bool hover, press;
@@ -95,8 +95,8 @@ namespace ZetaTask
         }
     }
 
-    // Slider com botoes - e + nas pontas (clique, segure para repetir, arraste, roda do mouse).
-    // Com altura pequena (modo compacto) vira:  [-]  Vel. 1x  [+]
+    // Slider with - and + buttons at the ends (click, hold to repeat, drag, mouse wheel).
+    // When short (compact mode) it becomes:  [-]  Spd 1x  [+]
     class SliderRow : Control
     {
         public string Label = "";
@@ -104,7 +104,7 @@ namespace ZetaTask
         public Font ValueFont;
         public float Zoom = 1;
         public event Action Changed;
-        int index, hoverPart, pressPart;   // partes: 1 = menos, 2 = mais, 3 = barra
+        int index, hoverPart, pressPart;   // parts: 1 = minus, 2 = plus, 3 = track
         bool dragging, hoverAny;
         readonly Timer repeat = new Timer();
         int repeatDir;
@@ -259,7 +259,7 @@ namespace ZetaTask
             TextRenderer.DrawText(g, Label, Font, top, lc, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             TextRenderer.DrawText(g, v, vf, top, vc, TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
 
-            // barra: trilho fino, marcas de cada valor, preenchimento ate a bolinha
+            // track: thin rail, a tick per value, fill up to the knob
             RectangleF t = TrackRect;
             float y = t.Y + t.Height / 2;
             float kx = Items.Length > 1 ? t.X + t.Width * index / (Items.Length - 1) : t.X;
@@ -278,7 +278,7 @@ namespace ZetaTask
         }
     }
 
-    // Seletor segmentado (idioma)
+    // Segmented picker (language)
     class Segmented : Control
     {
         public string[] Items = new string[0];
@@ -328,7 +328,7 @@ namespace ZetaTask
         }
     }
 
-    // Janela escura para colar um codigo de gravacao
+    // Dark dialog for pasting a recording code
     class CodeDialog : Form
     {
         readonly TextBox box = new TextBox();
@@ -355,7 +355,7 @@ namespace ZetaTask
             fSmall = new Font(Gfx.Family, 11.5f * S, FontStyle.Regular, GraphicsUnit.Pixel);
 
             box.Multiline = true;
-            box.MaxLength = int.MaxValue;   // padrao do TextBox corta em 32767 caracteres
+            box.MaxLength = int.MaxValue;   // TextBox default cuts at 32767 characters
             box.WordWrap = true;
             box.BorderStyle = BorderStyle.None;
             box.BackColor = Theme.Panel;
